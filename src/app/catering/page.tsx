@@ -264,10 +264,19 @@ export default function AdminCateringPage() {
         {/* Status Pills & Search */}
         <div style={{ display: 'flex', gap: '16px', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', borderTop: '1px solid #F1F5F9', paddingTop: '12px' }}>
           <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-            {['ALL', 'NEW', 'CONTACTED', 'QUOTED', 'CONFIRMED', 'FULFILLED', 'CANCELLED'].map(status => (
+            {[
+              { id: 'ALL', label: 'All' },
+              { id: 'NEW', label: 'New' },
+              { id: 'CONTACTED', label: 'Contacted' },
+              { id: 'QUOTE_SENT', label: 'Quote Sent' },
+              { id: 'ADVANCE_RECEIVED', label: 'Advance Paid' },
+              { id: 'CONFIRMED', label: 'Confirmed' },
+              { id: 'COMPLETED', label: 'Completed' },
+              { id: 'LOST', label: 'Lost' }
+            ].map(st => (
               <button
-                key={status}
-                onClick={() => setStatusFilter(status)}
+                key={st.id}
+                onClick={() => setStatusFilter(st.id)}
                 style={{
                   padding: '6px 14px',
                   borderRadius: '20px',
@@ -275,12 +284,12 @@ export default function AdminCateringPage() {
                   fontWeight: 600,
                   cursor: 'pointer',
                   border: 'none',
-                  backgroundColor: statusFilter === status ? '#6F432A' : '#F4F6F8',
-                  color: statusFilter === status ? '#FFFFFF' : '#64748B',
+                  backgroundColor: statusFilter === st.id ? '#6F432A' : '#F4F6F8',
+                  color: statusFilter === st.id ? '#FFFFFF' : '#64748B',
                   transition: 'all 0.15s ease'
                 }}
               >
-                {status}
+                {st.label}
               </button>
             ))}
           </div>
